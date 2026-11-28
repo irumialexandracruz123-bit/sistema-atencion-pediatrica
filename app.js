@@ -11,6 +11,7 @@ const DX=[["J00","Rinofaringitis aguda"],["J03","Amigdalitis aguda"],["A09","Dia
 const MED=["Paracetamol jarabe","Ibuprofeno suspensión","Amoxicilina suspensión","Salbutamol inhalador","Suero de rehidratación oral"];
 const HORAS=["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30"];
 const USERS={admision:["Personal de admisión","admision",["pac","cit"]],enfermeria:["Enfermería","enfermeria",["tri"]],pediatra:["Pediatra","pediatra",["ate","his"]],jefe:["Jefe del servicio","jefe",["his","rep"]],admin:["Administrador","admin",["usr"]]};
+const CLAVES={admision:"adm2026",enfermeria:"enf2026",pediatra:"ped2026",jefe:"jef2026",admin:"adm1n2026"};
 const TITULO={pac:"Pacientes",cit:"Citas",tri:"Triaje",ate:"Consulta",his:"Historial",rep:"Reportes",usr:"Usuarios"};
 let user=null,view=null,flash=null,tmp={};
 const hoy=()=>new Date().toISOString().slice(0,10);
@@ -23,10 +24,10 @@ function say(t,ok=true){flash={t,ok};draw()}
 function draw(){
  if(!user){$("#app").innerHTML=`<main class="login"><div class="card"><h2>Atención pediátrica</h2><p class="mut">Consulta externa. Ingresa con tu usuario.</p>
  <form id="f"><label>Usuario<select id="u">${Object.keys(USERS).map(k=>`<option value="${k}">${USERS[k][0]} (${k})</option>`).join("")}</select></label>
- <label style="margin-top:10px">Contraseña<input id="pw" type="password" placeholder="1234"></label>
+ <label style="margin-top:10px">Contraseña<input id="pw" type="password"></label>
  ${flash?`<div class="msg err">${esc(flash.t)}</div>`:""}<div class="row"><button class="btn">Ingresar</button></div></form>
- <p class="mut">Demostración: la contraseña de todos los usuarios es 1234.</p></div></main>`;
-  $("#f").onsubmit=e=>{e.preventDefault();if($("#pw").value!=="1234"){flash={t:"Contraseña incorrecta. Revisa e intenta de nuevo.",ok:false};return draw()}
+ </div></main>`;
+  $("#f").onsubmit=e=>{e.preventDefault();if($("#pw").value!==CLAVES[$("#u").value]){flash={t:"Contraseña incorrecta. Revisa e intenta de nuevo.",ok:false};return draw()}
    user=$("#u").value;view=USERS[user][2][0];flash=null;draw()};return}
  const mods=USERS[user][2];
  $("#app").innerHTML=`<header><h1>Atención pediátrica · ${esc(USERS[user][0])}</h1><button class="btn alt" style="color:#fff;border-color:#fff" id="out">Cerrar sesión</button></header>
